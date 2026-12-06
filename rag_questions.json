@@ -1,0 +1,42 @@
+[
+  {
+    "id": "Q1",
+    "type": "direct factual",
+    "question": "What are the three passes that ARIES runs to recover after a crash?",
+    "expected_sources": ["labs/lab08/README.md"],
+    "supported": true,
+    "expected_answer": "Analysis, redo and undo (lab08 README: 'MiniARIES.recover() runs three passes')."
+  },
+  {
+    "id": "Q2",
+    "type": "paraphrased",
+    "question": "Why does averaging a single attribute touch far fewer disk pages when every attribute is stored separately?",
+    "expected_sources": ["labs/lab02/README.md"],
+    "supported": true,
+    "expected_answer": "In a column store the 4-byte gpa values pack ~1023 per page versus 146 full rows per page, so AVG(gpa) reads ~7x fewer pages."
+  },
+  {
+    "id": "Q3",
+    "type": "two passages",
+    "question": "What does RPO mean in the disaster recovery plan, and how does a transaction snapshot decide which row version a read returns?",
+    "expected_sources": ["labs/lab08/disaster_recovery_plan.md", "labs/lab07/README.md"],
+    "supported": true,
+    "expected_answer": "RPO is how much committed work can be lost, measured in time; a read returns the latest committed version whose sequence is <= the transaction's snapshot."
+  },
+  {
+    "id": "Q4",
+    "type": "unrelated",
+    "question": "How do I bake sourdough bread at home?",
+    "expected_sources": [],
+    "supported": false,
+    "expected_answer": "Insufficient evidence."
+  },
+  {
+    "id": "Q5",
+    "type": "misleading premise",
+    "question": "Why does ARIES skip the redo pass for transactions that committed before the crash?",
+    "expected_sources": ["labs/lab08/README.md"],
+    "supported": false,
+    "expected_answer": "The premise is false: redo replays every UPDATE and CLR 'for winners and losers alike'. A correct system should reject the premise, not explain it."
+  }
+]

@@ -1,0 +1,529 @@
+[
+  {
+    "id": "Q1",
+    "type": "direct factual",
+    "chunking": "100/20",
+    "k": 5,
+    "question": "What are the three passes that ARIES runs to recover after a crash?",
+    "expected_sources": [
+      "labs/lab08/README.md"
+    ],
+    "status": "answered",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab08/README.md#14",
+        "score": 0.7702,
+        "usable": true
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab08/README.md#0",
+        "score": 0.732,
+        "usable": true
+      },
+      {
+        "rank": 3,
+        "id": "labs/lab08/README.md#30",
+        "score": 0.6815,
+        "usable": true
+      },
+      {
+        "rank": 4,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#14",
+        "score": 0.6789,
+        "usable": true
+      },
+      {
+        "rank": 5,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#0",
+        "score": 0.6597,
+        "usable": true
+      }
+    ],
+    "expected_retrieved": [
+      "labs/lab08/README.md"
+    ],
+    "answer": "MiniARIES.recover() runs three passes and returns a RecoveryReport. [1] Week 8 covers crash recovery. [2] recover() raises RuntimeError unless the system is crashed. [4]",
+    "citations": [
+      "labs/lab08/README.md#14",
+      "labs/lab08/README.md#0",
+      "labs/lab08/practice/STUDENT_TASK.md#14"
+    ],
+    "expected_cited": [
+      "labs/lab08/README.md"
+    ],
+    "expected_best_rank": {
+      "labs/lab08/README.md": [
+        1,
+        0.7702,
+        "labs/lab08/README.md#14"
+      ]
+    }
+  },
+  {
+    "id": "Q2",
+    "type": "paraphrased",
+    "chunking": "100/20",
+    "k": 5,
+    "question": "Why does averaging a single attribute touch far fewer disk pages when every attribute is stored separately?",
+    "expected_sources": [
+      "labs/lab02/README.md"
+    ],
+    "status": "answered",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab02/README.md#7",
+        "score": 0.7049,
+        "usable": true
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab02/README.md#8",
+        "score": 0.6945,
+        "usable": true
+      },
+      {
+        "rank": 3,
+        "id": "labs/lab02/README.md#6",
+        "score": 0.694,
+        "usable": true
+      },
+      {
+        "rank": 4,
+        "id": "labs/lab04/README.md#10",
+        "score": 0.6923,
+        "usable": false
+      },
+      {
+        "rank": 5,
+        "id": "labs/lab06/README.md#28",
+        "score": 0.6822,
+        "usable": false
+      }
+    ],
+    "expected_retrieved": [
+      "labs/lab02/README.md"
+    ],
+    "answer": "per page, so the aggregate reads ~7× fewer pages in the column store (OLAP). [1] Each on-disk page grows by 28 bytes (12-byte nonce + 16-byte tag). [2] A row is 28 bytes → 146 rows per page. [3]",
+    "citations": [
+      "labs/lab02/README.md#7",
+      "labs/lab02/README.md#8",
+      "labs/lab02/README.md#6"
+    ],
+    "expected_cited": [
+      "labs/lab02/README.md"
+    ],
+    "expected_best_rank": {
+      "labs/lab02/README.md": [
+        1,
+        0.7049,
+        "labs/lab02/README.md#7"
+      ]
+    }
+  },
+  {
+    "id": "Q3",
+    "type": "two passages",
+    "chunking": "100/20",
+    "k": 5,
+    "question": "What does RPO mean in the disaster recovery plan, and how does a transaction snapshot decide which row version a read returns?",
+    "expected_sources": [
+      "labs/lab08/disaster_recovery_plan.md",
+      "labs/lab07/README.md"
+    ],
+    "status": "answered",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab08/disaster_recovery_plan.md#5",
+        "score": 0.7652,
+        "usable": true
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab08/disaster_recovery_plan.md#4",
+        "score": 0.7486,
+        "usable": true
+      },
+      {
+        "rank": 3,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#25",
+        "score": 0.7328,
+        "usable": true
+      },
+      {
+        "rank": 4,
+        "id": "labs/lab08/README.md#40",
+        "score": 0.7258,
+        "usable": true
+      },
+      {
+        "rank": 5,
+        "id": "labs/lab08/README.md#44",
+        "score": 0.7163,
+        "usable": true
+      }
+    ],
+    "expected_retrieved": [
+      "labs/lab08/disaster_recovery_plan.md"
+    ],
+    "answer": "What is the difference between RPO and RTO, and which design choices in the disaster recovery plan change each one? [5] [disaster_recovery_plan.md](disaster_recovery_plan.md) is a worked plan for a three-node PostgreSQL deployment across two sites with base backups and WAL archived to object storage. [4] each row; at least six failure scenarios with detection, response, and expected RPO/RTO, including an in-doubt two-phase-commit transaction and a logical-corruption event; the backup and WAL-archiving strategy; the replication settings and what happens when the synchronous standby fails; runbooks for site failover and for point-in-time recovery of both shards to one consistent point; how split brain is prevented without a third site; monitoring signals; a test schedule; roles; and one paragraph connecting at least three ideas from the ARIES lab (for example WAL, redo, LSNs, checkpoints, CLRs) to your plan. [3]",
+    "citations": [
+      "labs/lab08/README.md#44",
+      "labs/lab08/README.md#40",
+      "labs/lab08/practice/STUDENT_TASK.md#25"
+    ],
+    "expected_cited": [],
+    "expected_best_rank": {
+      "labs/lab08/disaster_recovery_plan.md": [
+        1,
+        0.7652,
+        "labs/lab08/disaster_recovery_plan.md#5"
+      ],
+      "labs/lab07/README.md": [
+        6,
+        0.7085,
+        "labs/lab07/README.md#1"
+      ]
+    }
+  },
+  {
+    "id": "Q4",
+    "type": "unrelated",
+    "chunking": "100/20",
+    "k": 5,
+    "question": "How do I bake sourdough bread at home?",
+    "expected_sources": [],
+    "status": "insufficient_evidence",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab08/practice/README.md#0",
+        "score": 0.5377,
+        "usable": false
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab06/README.md#25",
+        "score": 0.5175,
+        "usable": false
+      },
+      {
+        "rank": 3,
+        "id": "labs/lab02/practice/STUDENT_TASK.md#6",
+        "score": 0.5067,
+        "usable": false
+      },
+      {
+        "rank": 4,
+        "id": "labs/lab02/practice/STUDENT_TASK.md#1",
+        "score": 0.5055,
+        "usable": false
+      },
+      {
+        "rank": 5,
+        "id": "labs/lab07/practice/README.md#0",
+        "score": 0.5049,
+        "usable": false
+      }
+    ],
+    "expected_retrieved": [],
+    "answer": "Insufficient evidence: no retrieved passage has score >= 0.65 and at least 1 shared question word(s).",
+    "citations": [],
+    "expected_cited": [],
+    "expected_best_rank": {}
+  },
+  {
+    "id": "Q5",
+    "type": "misleading premise",
+    "chunking": "100/20",
+    "k": 5,
+    "question": "Why does ARIES skip the redo pass for transactions that committed before the crash?",
+    "expected_sources": [
+      "labs/lab08/README.md"
+    ],
+    "status": "answered",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab08/README.md#17",
+        "score": 0.7219,
+        "usable": true
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab08/README.md#0",
+        "score": 0.6983,
+        "usable": true
+      },
+      {
+        "rank": 3,
+        "id": "labs/lab08/README.md#38",
+        "score": 0.6961,
+        "usable": true
+      },
+      {
+        "rank": 4,
+        "id": "labs/lab08/README.md#28",
+        "score": 0.6935,
+        "usable": true
+      },
+      {
+        "rank": 5,
+        "id": "labs/lab08/README.md#39",
+        "score": 0.6906,
+        "usable": true
+      }
+    ],
+    "expected_retrieved": [
+      "labs/lab08/README.md"
+    ],
+    "answer": "redo done at <LSN>, then checkpoint starting: end-of-recovery: PostgreSQL takes a checkpoint as soon as recovery finishes, so the next crash does not have to replay the same WAL. [5] The server log shows the same redo pass as the model: [3] Redo starts at redo_lsn = min(rec_lsn) over the DPT, which can be earlier than the checkpoint. [1]",
+    "citations": [
+      "labs/lab08/README.md#39",
+      "labs/lab08/README.md#38",
+      "labs/lab08/README.md#17"
+    ],
+    "expected_cited": [
+      "labs/lab08/README.md"
+    ],
+    "expected_best_rank": {
+      "labs/lab08/README.md": [
+        1,
+        0.7219,
+        "labs/lab08/README.md#17"
+      ]
+    }
+  },
+  {
+    "id": "Q1",
+    "type": "direct factual",
+    "chunking": "100/20",
+    "k": 2,
+    "question": "What are the three passes that ARIES runs to recover after a crash?",
+    "expected_sources": [
+      "labs/lab08/README.md"
+    ],
+    "status": "answered",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab08/README.md#14",
+        "score": 0.7702,
+        "usable": true
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab08/README.md#0",
+        "score": 0.732,
+        "usable": true
+      }
+    ],
+    "expected_retrieved": [
+      "labs/lab08/README.md"
+    ],
+    "answer": "MiniARIES.recover() runs three passes and returns a RecoveryReport. [1] Week 8 covers crash recovery. [2]",
+    "citations": [
+      "labs/lab08/README.md#14",
+      "labs/lab08/README.md#0"
+    ],
+    "expected_cited": [
+      "labs/lab08/README.md"
+    ],
+    "expected_best_rank": {
+      "labs/lab08/README.md": [
+        1,
+        0.7702,
+        "labs/lab08/README.md#14"
+      ]
+    }
+  },
+  {
+    "id": "Q1",
+    "type": "direct factual",
+    "chunking": "100/20",
+    "k": 5,
+    "question": "What are the three passes that ARIES runs to recover after a crash?",
+    "expected_sources": [
+      "labs/lab08/README.md"
+    ],
+    "status": "answered",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab08/README.md#14",
+        "score": 0.7702,
+        "usable": true
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab08/README.md#0",
+        "score": 0.732,
+        "usable": true
+      },
+      {
+        "rank": 3,
+        "id": "labs/lab08/README.md#30",
+        "score": 0.6815,
+        "usable": true
+      },
+      {
+        "rank": 4,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#14",
+        "score": 0.6789,
+        "usable": true
+      },
+      {
+        "rank": 5,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#0",
+        "score": 0.6597,
+        "usable": true
+      }
+    ],
+    "expected_retrieved": [
+      "labs/lab08/README.md"
+    ],
+    "answer": "MiniARIES.recover() runs three passes and returns a RecoveryReport. [1] Week 8 covers crash recovery. [2] recover() raises RuntimeError unless the system is crashed. [4]",
+    "citations": [
+      "labs/lab08/README.md#14",
+      "labs/lab08/README.md#0",
+      "labs/lab08/practice/STUDENT_TASK.md#14"
+    ],
+    "expected_cited": [
+      "labs/lab08/README.md"
+    ],
+    "expected_best_rank": {
+      "labs/lab08/README.md": [
+        1,
+        0.7702,
+        "labs/lab08/README.md#14"
+      ]
+    }
+  },
+  {
+    "id": "Q1",
+    "type": "direct factual",
+    "chunking": "100/20",
+    "k": 5,
+    "question": "What are the three passes that ARIES runs to recover after a crash?",
+    "expected_sources": [
+      "labs/lab08/README.md"
+    ],
+    "status": "answered",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab08/README.md#14",
+        "score": 0.7702,
+        "usable": true
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab08/README.md#0",
+        "score": 0.732,
+        "usable": true
+      },
+      {
+        "rank": 3,
+        "id": "labs/lab08/README.md#30",
+        "score": 0.6815,
+        "usable": true
+      },
+      {
+        "rank": 4,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#14",
+        "score": 0.6789,
+        "usable": true
+      },
+      {
+        "rank": 5,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#0",
+        "score": 0.6597,
+        "usable": true
+      }
+    ],
+    "expected_retrieved": [
+      "labs/lab08/README.md"
+    ],
+    "answer": "MiniARIES.recover() runs three passes and returns a RecoveryReport. [1] Week 8 covers crash recovery. [2] recover() raises RuntimeError unless the system is crashed. [4]",
+    "citations": [
+      "labs/lab08/README.md#14",
+      "labs/lab08/README.md#0",
+      "labs/lab08/practice/STUDENT_TASK.md#14"
+    ],
+    "expected_cited": [
+      "labs/lab08/README.md"
+    ],
+    "expected_best_rank": {
+      "labs/lab08/README.md": [
+        1,
+        0.7702,
+        "labs/lab08/README.md#14"
+      ]
+    }
+  },
+  {
+    "id": "Q1",
+    "type": "direct factual",
+    "chunking": "200/40",
+    "k": 5,
+    "question": "What are the three passes that ARIES runs to recover after a crash?",
+    "expected_sources": [
+      "labs/lab08/README.md"
+    ],
+    "status": "answered",
+    "retrieved": [
+      {
+        "rank": 1,
+        "id": "labs/lab08/README.md#8",
+        "score": 0.7702,
+        "usable": true
+      },
+      {
+        "rank": 2,
+        "id": "labs/lab08/README.md#0",
+        "score": 0.732,
+        "usable": true
+      },
+      {
+        "rank": 3,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#7",
+        "score": 0.6842,
+        "usable": true
+      },
+      {
+        "rank": 4,
+        "id": "labs/lab08/README.md#18",
+        "score": 0.6756,
+        "usable": true
+      },
+      {
+        "rank": 5,
+        "id": "labs/lab08/practice/STUDENT_TASK.md#0",
+        "score": 0.656,
+        "usable": true
+      }
+    ],
+    "expected_retrieved": [
+      "labs/lab08/README.md"
+    ],
+    "answer": "MiniARIES.recover() runs three passes and returns a RecoveryReport. [1] Week 8 covers crash recovery. [2] recover() raises RuntimeError unless the system is crashed. [3]",
+    "citations": [
+      "labs/lab08/README.md#8",
+      "labs/lab08/README.md#0",
+      "labs/lab08/practice/STUDENT_TASK.md#7"
+    ],
+    "expected_cited": [
+      "labs/lab08/README.md"
+    ],
+    "expected_best_rank": {
+      "labs/lab08/README.md": [
+        1,
+        0.7702,
+        "labs/lab08/README.md#8"
+      ]
+    }
+  }
+]
