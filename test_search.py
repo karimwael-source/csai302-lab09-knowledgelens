@@ -1,7 +1,12 @@
+import re
+
 import numpy as np
+import pytest
 
 import chunking
+import embeddings
 import hnsw
+import rag
 import search
 
 SAMPLE = """# Lab Guide
@@ -87,3 +92,42 @@ def test_hnsw_structure_and_results():
         recalls.append(len(set(ids) & set(exact)) / 10)
     assert np.mean(recalls) >= 0.9
     assert trace[0].startswith("entry point")
+
+
+TINY_GUIDE = """# Write-ahead logging
+The write-ahead log stores every change before the data page is written to disk.
+After a crash the log is replayed to redo committed changes.
+
+# Buffer pool
+The buffer pool caches disk pages in memory.
+LRU evicts the least recently used page when the pool is full.
+"""
+
+
+@pytest.fixture(scope="module")
+def tiny():
+    model = embeddings.load_model()
+    chunks = chunking.chunk_markdown("labs/tiny.md", TINY_GUIDE, 40, 10)
+    return model, rag.build_index(chunks, model, M=4)
+
+
+def test_citations_resolve_to_retrieved_chunks(tiny):
+    model, index = tiny
+    result = rag.answer_question(index, model, "What happens to the log after a crash?", k=2, method="hnsw")
+
+    assert result["status"] == "answered"
+    retrieved = [hit["id"] for hit in result["hits"]]
+    numbers = re.findall(r"\[(\d+)\]", result["answer"])
+    assert numbers
+    # every [n] in the answer points to a retrieved chunk, and so does every citation
+    assert all(1 <= int(n) <= len(retrieved) for n in numbers)
+    assert result["citations"] and all(c["id"] in retrieved for c in result["citations"])
+    assert "crash" in result["answer"]
+
+
+def test_rag_abstains_without_evidence(tiny):
+    model, index = tiny
+    for question in ["???", "Who won the 2018 football world cup?"]:
+        result = rag.answer_question(index, model, question, k=2, method="exact")
+        assert result["status"] == "insufficient_evidence"
+        assert result["citations"] == []
