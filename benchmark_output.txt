@@ -1,0 +1,16 @@
+data: 1000 vectors, 32 dims, 10 queries, seed 7 | k=10, M=16
+HNSW build: 0.08 s, layers=3, nodes per layer=[1000, 61, 3]
+
+| Method | ef | mean recall@10 | mean query time (ms) |
+|---|---|---|---|
+| exact | - | 1.000 | 0.1283 |
+| hnsw | 10 | 0.870 | 0.6220 |
+| hnsw | 50 | 1.000 | 1.4067 |
+
+HNSW trace for query 0 (ef=10):
+  entry point: node 295 (top layer 2)
+  layer 2: node 295 -> node 800 (score 0.2382, 3 visited)
+  layer 1: node 800 -> node 527 (score 0.3349, 34 visited)
+  layer 0: start node 527, ef=10, 270 visited
+  final candidates: [925, 34, 626, 333, 685, 219, 201, 397, 402, 659]
+  exact top-10 for comparison: [925, 742, 34, 463, 626, 333, 685, 219, 201, 397]
