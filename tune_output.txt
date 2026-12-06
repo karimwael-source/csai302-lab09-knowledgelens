@@ -1,0 +1,17 @@
+answerable top=0.8325 top_with_overlap=0.8325  How does an LSM tree handle writes?
+answerable top=0.7233 top_with_overlap=0.7233  Why should SQL queries use parameters instead of string formatting?
+answerable top=0.7506 top_with_overlap=0.7506  What is the purpose of TLS for database connections?
+answerable top=0.7391 top_with_overlap=0.7391  How does the Clock replacement policy work?
+answerable top=0.7397 top_with_overlap=0.7397  What kind of data does an R-tree index?
+answerable top=0.7300 top_with_overlap=0.7300  How does the optimizer use selectivity to choose an access path?
+unrelated  top=0.4543 top_with_overlap=0.0000  What is the best recipe for chocolate cake?
+unrelated  top=0.4266 top_with_overlap=0.4105  Who painted the Mona Lisa?
+unrelated  top=0.5878 top_with_overlap=0.5878  How do I train a neural network for image classification?
+unrelated  top=0.4407 top_with_overlap=0.0000  What is the capital city of Australia?
+unrelated  top=0.4899 top_with_overlap=0.0000  How tall is Mount Everest?
+unrelated  top=0.5038 top_with_overlap=0.4882  Which planets in the solar system have rings?
+
+threshold 0.55: answerable kept 6/6, unrelated accepted 1/6
+threshold 0.60: answerable kept 6/6, unrelated accepted 0/6
+threshold 0.65: answerable kept 6/6, unrelated accepted 0/6
+threshold 0.70: answerable kept 6/6, unrelated accepted 0/6

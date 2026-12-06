@@ -1,3 +1,5 @@
+chunks 100/20: 309 chunks, max 366 tokens, 0 over the 512-token limit (truncated)
+chunks 200/40: 196 chunks, max 583 tokens, 2 over the 512-token limit (truncated)
 ##### Five evaluation questions (chunks 100/20, k=5) #####
 
 === Q1 (direct factual) | chunks 100/20 | k=5 | exact ===

@@ -1,6 +1,5 @@
 # Turn chunks and questions into normalized vectors with BGE-small.
 from sentence_transformers import SentenceTransformer
-from transformers.utils import logging as transformers_logging
 
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 # BGE model card: short retrieval queries work better with this instruction
@@ -8,9 +7,6 @@ QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 
 def load_model():
-    # hide the weight-loading progress bar and warnings in CLI output
-    transformers_logging.set_verbosity_error()
-    transformers_logging.disable_progress_bar()
     return SentenceTransformer(MODEL_NAME)
 
 

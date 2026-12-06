@@ -9,7 +9,7 @@ def build_hnsw(vectors, M=16, seed=42):
     unit = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
     rng = np.random.default_rng(seed)
     ml = 1 / np.log(M)  # level multiplier: about 1/M of nodes go up each layer
-    index = {"vectors": unit, "levels": [], "graph": [], "entry": None, "M": M}
+    index = {"vectors": unit, "levels": [], "graph": [], "entry": None}
     graph = index["graph"]
 
     for node in range(len(unit)):

@@ -18,7 +18,11 @@ with open("rag_questions.json", encoding="utf-8") as f:
 model = embeddings.load_model()
 indexes = {}
 for size, overlap in [(100, 20), (200, 40)]:
-    indexes[(size, overlap)] = rag.build_index(chunking.load_chunks("course_repo", size, overlap), model)
+    chunks = chunking.load_chunks("course_repo", size, overlap)
+    lengths, limit = embeddings.token_lengths(model, chunks)
+    print("chunks %d/%d: %d chunks, max %d tokens, %d over the %d-token limit (truncated)"
+          % (size, overlap, len(chunks), max(lengths), sum(1 for n in lengths if n > limit), limit))
+    indexes[(size, overlap)] = rag.build_index(chunks, model)
 
 
 def expected_ranks(q, index):

@@ -17,16 +17,15 @@ parser.add_argument("--min-overlap", type=int, default=rag.MIN_OVERLAP,
                     help="evidence rule: question words a chunk must share (0 = off)")
 parser.add_argument("--M", type=int, default=16, help="HNSW neighbors per node")
 parser.add_argument("--ef", type=int, default=50, help="HNSW candidate list size at layer 0")
-parser.add_argument("--repo", default="course_repo", help="path to the cloned course repository")
 parser.add_argument("--debug", action="store_true", help="print the full prompt before the answer")
 parser.add_argument("--diagnose", action="store_true", help="print retrieval, prompt, answer and citations")
 args = parser.parse_args()
 sys.stdout.reconfigure(encoding="utf-8")  # guides contain symbols like → that Windows cp1252 cannot print
 
 model = embeddings.load_model()
-chunks = chunking.load_chunks(args.repo, args.chunk_size, args.overlap)
+chunks = chunking.load_chunks("course_repo", args.chunk_size, args.overlap)
 if not chunks:
-    raise SystemExit("No chunks found. Clone the course repo into %s first (see README)." % args.repo)
+    raise SystemExit("No chunks found. Clone the course repo into ./course_repo first (see README).")
 index = rag.build_index(chunks, model, M=args.M)
 
 result = rag.answer_question(index, model, args.question, args.k, args.method, args.ef,
