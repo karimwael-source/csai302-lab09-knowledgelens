@@ -1,4 +1,7 @@
+import numpy as np
+
 import chunking
+import search
 
 SAMPLE = """# Lab Guide
 Intro words here.
@@ -44,3 +47,18 @@ def test_chunking_rejects_bad_overlap():
         assert False, "overlap >= size should fail"
     except ValueError:
         pass
+
+
+def test_exact_knn_ranking():
+    # vectors are NOT normalized, so this also checks that cosine divides by length
+    vectors = np.array([[1.0, 0.0], [10.0, 10.0], [0.0, 3.0], [-1.0, 0.0]])
+    query = np.array([2.0, 1.0])
+
+    results = search.exact_knn(vectors, query, 3)
+
+    # the long vector [10, 10] wins: cosine ignores length, only direction counts
+    assert [i for i, _ in results] == [1, 0, 2]
+    assert abs(results[0][1] - 3 / np.sqrt(10)) < 1e-9
+    assert abs(results[1][1] - 2 / np.sqrt(5)) < 1e-9
+    # k larger than the collection returns every vector once, best first
+    assert [i for i, _ in search.exact_knn(vectors, query, 10)] == [1, 0, 2, 3]
