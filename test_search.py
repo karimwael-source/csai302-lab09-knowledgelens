@@ -1,6 +1,7 @@
 import numpy as np
 
 import chunking
+import hnsw
 import search
 
 SAMPLE = """# Lab Guide
@@ -62,3 +63,27 @@ def test_exact_knn_ranking():
     assert abs(results[1][1] - 2 / np.sqrt(5)) < 1e-9
     # k larger than the collection returns every vector once, best first
     assert [i for i, _ in search.exact_knn(vectors, query, 10)] == [1, 0, 2, 3]
+
+
+def test_hnsw_structure_and_results():
+    rng = np.random.default_rng(0)
+    vectors = rng.normal(size=(300, 16))
+    index = hnsw.build_hnsw(vectors, M=8, seed=42)
+
+    # every vector is in layer 0, and the entry point sits on the top layer
+    assert len(index["graph"][0]) == 300
+    assert index["levels"][index["entry"]] == len(index["graph"]) - 1
+    # the same seed gives the same levels
+    assert hnsw.build_hnsw(vectors, M=8, seed=42)["levels"] == index["levels"]
+
+    recalls = []
+    for q in rng.normal(size=(10, 16)):
+        trace = []
+        found = hnsw.hnsw_search(index, q, 10, ef=50, trace=trace)
+        ids = [i for i, _ in found]
+        assert len(ids) == 10 and len(set(ids)) == 10  # k distinct results
+        assert all(a[1] >= b[1] for a, b in zip(found, found[1:]))  # best first
+        exact = [i for i, _ in search.exact_knn(vectors, q, 10)]
+        recalls.append(len(set(ids) & set(exact)) / 10)
+    assert np.mean(recalls) >= 0.9
+    assert trace[0].startswith("entry point")
